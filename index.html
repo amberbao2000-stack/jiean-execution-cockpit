@@ -1,40 +1,58 @@
 <!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <meta name="theme-color" content="#f4efe4" />
-  <meta name="color-scheme" content="light" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="解案驾驶舱" />
-  <link rel="manifest" href="./manifest.webmanifest" />
-  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
-  <link rel="icon" href="./icons/icon-192.png" />
-  <link rel="stylesheet" href="./styles.css?v=1.3" />
-  <title>解案执行驾驶舱</title>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+<meta name="theme-color" content="#f4efe4" />
+<meta name="color-scheme" content="light" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="解案驾驶舱" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+<link rel="icon" href="./icons/icon-192.png" />
+<link rel="stylesheet" href="./styles.css?v=1.3" />
+<style>
+/* 小屏幕仍为「口号」「本周」保留可点击空间，原五项底栏不改动。 */
+@media(max-width:430px){
+  .topbar{gap:5px;padding-left:12px;padding-right:12px}
+  .topbar h1{font-size:18px}
+  .topbar .icon-button{padding:8px}
+}
+@media(max-width:350px){
+  .topbar h1{font-size:17px}
+  .topbar .eyebrow{font-size:8px;letter-spacing:.06em}
+}
+</style>
+<title>解案执行驾驶舱</title>
 </head>
 <body>
-  <div id="app-shell">
-    <header class="topbar">
-      <div>
-        <div class="eyebrow">PERSONAL PRACTICE · V1.3</div>
-        <h1 id="page-title">解案执行驾驶舱</h1>
-      </div>
-      <button id="week-button" class="icon-button" type="button" aria-label="查看本周">本周</button>
-    </header>
-    <main id="app" tabindex="-1"></main>
-    <nav class="bottom-nav" aria-label="主导航">
-      <button data-route="today" class="nav-item"><span>今</span><b>今天</b></button>
-      <button data-route="fragments" class="nav-item"><span>碎</span><b>碎片</b></button>
-      <button data-route="core" class="nav-item"><span>1007</span><b>1007</b></button>
-      <button data-route="source" class="nav-item"><span>原</span><b>原文</b></button>
-      <button data-route="records" class="nav-item"><span>记</span><b>记录</b></button>
-    </nav>
-  </div>
-  <div id="sheet-root"></div>
-  <div id="toast" role="status" aria-live="polite"></div>
-  <!-- app.js 显式 import 新增内容，避免并行模块脚本执行顺序问题。 -->
-  <script type="module" src="./app.js?v=1.3"></script>
+<div id="app-shell">
+<header class="topbar">
+<div>
+<div class="eyebrow">PERSONAL PRACTICE · V1.5</div>
+<h1 id="page-title">解案执行驾驶舱</h1>
+</div>
+<div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
+<a href="./slogans.html" aria-label="进入日口号和周口号全文轮读"
+ style="min-width:51px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;
+ border-radius:12px;border:1px solid #d6dbd0;background:#fffaf0;color:#476f65;text-decoration:none;
+ font-size:13px;font-weight:650;padding:6px 9px">口号</a>
+<button id="week-button" class="icon-button" type="button" aria-label="查看本周">本周</button>
+</div>
+</header>
+<main id="app" tabindex="-1"></main>
+<nav class="bottom-nav" aria-label="主导航">
+<button data-route="today" class="nav-item"><span>今</span><b>今天</b></button>
+<button data-route="fragments" class="nav-item"><span>碎</span><b>碎片</b></button>
+<button data-route="core" class="nav-item"><span>1007</span><b>1007</b></button>
+<button data-route="source" class="nav-item"><span>原</span><b>原文</b></button>
+<button data-route="records" class="nav-item"><span>记</span><b>记录</b></button>
+</nav>
+</div>
+<div id="sheet-root"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<!-- 保持 v1.3 app.js、core.js、content.js、supplements.js 不变，避免影响既有记录。 -->
+<script type="module" src="./app.js?v=1.3"></script>
 </body>
 </html>
